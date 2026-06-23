@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1>Network Scanner</h1>
+
+        <p>
+            Analyze hosts, discover open ports,
+            and identify exposed services.
+        </p>
+
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+
+    <div class="scan-panel">
+
+    <div class="panel-header">
+
+        <h2>Host Discovery</h2>
+
+    </div>
+
+    <div class="scan-controls">
+
+        <input
+            type="text"
+            id="network-range"
+            placeholder="Example: 192.168.1.0/24"
+        >
+
+        <button id="discover-btn">
+            Discover Hosts
+        </button>
+
+    </div>
+
+    <div id="discovery-results">
+
+        <p>
+            Active hosts will appear here.
+        </p>
+
+    </div>
+
+</div>
+
+    <div class="scan-panel">
+
+        <div class="panel-header">
+
+            <h2>Target Scanner</h2>
+
+        </div>
+
+        <div class="scan-controls">
+
+            <input
+    type="text"
+    id="scan-target"
+    value="{{ request.args.get('target', '') }}"
+    placeholder="Enter IP Address or Domain"
+>
+            <select id="scan-type">
+
+    <option value="fast">
+        Fast Scan
+    </option>
+
+    <option value="service">
+        Service Detection
+    </option>
+
+    <option value="full">
+        Full Port Scan
+    </option>
+
+</select>
+            <button id="scan-btn">
+                Start Scan
+            </button>
+
+        </div>
+        <div id="scan-summary" class="scan-summary">
+
+    <div class="summary-item">
+
+        <h4>Target</h4>
+
+        <p id="summary-target">-</p>
+
+    </div>
+
+    <div class="summary-item">
+
+        <h4>Host Status</h4>
+
+        <p id="summary-status">-</p>
+
+    </div>
+
+    <div class="summary-item">
+
+        <h4>Open Ports</h4>
+
+        <p id="summary-open-ports">0</p>
+
+    </div>
+
+</div>
+        <div id="scan-results">
+
+            <p>
+                Scan results will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

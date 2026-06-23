@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1>Scan History</h1>
+
+        <p>
+            View previously executed network scans.
+        </p>
+
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+
+    <div class="scan-panel">
+
+        <div class="panel-header">
+
+            <h2>Previous Scans</h2>
+
+        </div>
+
+        <table class="scan-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Target</th>
+
+                    <th>Scan Type</th>
+
+                    <th>Status</th>
+
+                    <th>Open Ports</th>
+
+                    <th>Date</th>
+<th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for scan in scans %}
+
+                <tr>
+
+                    <td>
+
+    <a href="/network-scanner?target={{ scan.target }}">
+
+        {{ scan.target }}
+
+    </a>
+
+</td>
+
+                    <td>{{ scan.scan_type }}</td>
+
+                    <td>{{ scan.host_status }}</td>
+
+                    <td>{{ scan.open_ports }}</td>
+
+                    <td>{{ scan.created_at }}</td>
+
+<td>
+
+    <a
+        href="/network-scanner?target={{ scan.target }}"
+        class="action-btn"
+    >
+        Re-Scan
+    </a>
+     <a
+        href="/report/{{ scan.id }}"
+        class="action-btn report-btn"
+    >
+        Report
+    </a>
+</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

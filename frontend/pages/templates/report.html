@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1>Security Report</h1>
+
+        <p>
+            Historical scan report.
+        </p>
+
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+
+    <div class="scan-panel">
+
+        <h2>Scan Information</h2>
+
+        <p><strong>Target:</strong> {{ scan.target }}</p>
+
+        <p><strong>Scan Type:</strong> {{ scan.scan_type }}</p>
+
+        <p><strong>Status:</strong> {{ scan.host_status }}</p>
+
+        <p><strong>Open Ports:</strong> {{ scan.open_ports }}</p>
+
+        <p><strong>Date:</strong> {{ scan.created_at }}</p>
+
+        <br>
+
+<a
+    href="/report/{{ scan.id }}/pdf"
+    class="action-btn"
+>
+    Download PDF
+</a>
+
+    </div>
+
+</section>
+
+{% endblock %}

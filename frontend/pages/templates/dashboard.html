@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+        <h1>Wireless Security Overview</h1>
+        <p>Monitor nearby wireless environments and identify security threats.</p>
+    </div>
+
+    <div class="live-status-bar">
+
+        <div class="status-item">
+            <h4>System Time</h4>
+            <p id="live-clock">00:00:00</p>
+        </div>
+
+       
+
+    </div>
+
+  
+</div>
+
+<section class="dashboard-section">
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card blue-card">
+            <h3>Discovered Devices</h3>
+            <p id="threat-count">24</p>
+        </div>
+
+        <div class="dashboard-card red-card">
+            <h3>Suspicious Devices</h3>
+            <p id="packet-count">5</p>
+        </div>
+
+        <div class="dashboard-card amber-card">
+            <h3>Security Findings</h3>
+            <p id="blocked-count">3</p>
+        </div>
+
+        <div class="dashboard-card cyan-card">
+            <h3>Active Alerts</h3>
+            <p id="active-count">7</p>
+        </div>
+
+    </div>
+
+</section>
+<section class="dashboard-section">
+
+    <div class="alerts-section">
+
+        <div class="panel-header">
+
+            <div>
+
+    <h2>Live Security Findings</h2>
+
+    <p class="section-subtitle">
+        Recent high priority detections and exposure findings.
+    </p>
+
+</div>
+
+        </div>
+
+        <div id="live-alerts-feed">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="network-section">
+
+    <h2>Live Network Discovery</h2>
+
+    <table class="network-table">
+
+        <thead>
+
+            <tr>
+                <th>IP Address</th>
+                <th>MAC Address</th>
+                <th>Vendor</th>
+                <th>Risk</th>
+                <th>Analysis</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="live-network-body">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</section>
+{% endblock %}

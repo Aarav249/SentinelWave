@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelWave</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+
+    <!-- Main Application Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Branding -->
+            <div class="brand-section">
+
+                <div class="brand-logo">
+                    SW
+                </div>
+
+                <div class="brand-text">
+                    <h2>SentinelWave</h2>
+                    <p>Wireless Security Platform</p>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <!-- Sidebar Navigation -->
+<nav>
+
+    <div class="sidebar-links">
+
+        <a href="/"
+           class="sidebar-link {% if request.path == '/' %}active-link{% endif %}">
+            📊 Dashboard
+        </a>
+
+        <a href="/alerts"
+           class="sidebar-link {% if request.path == '/alerts' %}active-link{% endif %}">
+            🚨 Alert History
+        </a>
+        <a href="/admin"
+   class="sidebar-link {% if request.path == '/admin' %}active-link{% endif %}">
+    🛡️ Admin Panel
+</a>
+
+        <a href="/network-scanner"
+   class="sidebar-link {% if request.path == '/network-scanner' %}active-link{% endif %}">
+    📡 Network Scanner
+</a>
+<a href="/scan-history"
+   class="sidebar-link {% if request.path == '/scan-history' %}active-link{% endif %}">
+    📜 Scan History
+</a>
+        <a href="/logout"
+   class="sidebar-link logout-link">
+    🚪 Logout
+</a>
+
+    </div>
+
+</nav>
+
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="system-status">
+
+                    <div class="status-dot"></div>
+
+                    <span>Monitoring Active</span>
+                    <span class="user-role">
+    {{ session.get('role', 'guest') | upper }}
+</span>
+
+                
+
+            </header>
+
+            <!-- Dynamic Page Content -->
+            <main class="content-area">
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

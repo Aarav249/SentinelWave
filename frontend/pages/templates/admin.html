@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+        <h1>Admin Control Panel</h1>
+        <p>Restricted administrative operations dashboard.</p>
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+
+    <div class="admin-grid">
+
+        <a href="/admin/users" class="admin-card">
+
+            <h3>👥 User Management</h3>
+
+            <p>
+                Create and manage SentinelWave users.
+            </p>
+
+        </a>
+
+
+       <a href="/admin/audit-logs" class="admin-card">
+
+    <h3>📄 Audit Logs</h3>
+
+    <p>
+        Review administrative system activity.
+    </p>
+
+</a>
+
+
+    </div>
+
+</section>
+
+{% endblock %}
